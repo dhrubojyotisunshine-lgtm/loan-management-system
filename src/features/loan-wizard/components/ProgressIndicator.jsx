@@ -4,9 +4,9 @@ import { STEPS_CONFIG } from '../config/steps.config';
 
 export function ProgressIndicator({ currentStep, completedSteps, onStepClick }) {
   return (
-    <div className="w-full px-4 py-6">
+    <div className="w-full px-4 py-4">
       {/* Progress bar */}
-      <div className="relative mb-6">
+      <div className="relative mb-5">
         <div className="h-1.5 w-full rounded-full bg-muted">
           <div
             className="h-1.5 rounded-full bg-primary transition-all duration-500"

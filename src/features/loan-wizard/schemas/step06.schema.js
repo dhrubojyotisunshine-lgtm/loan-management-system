@@ -4,8 +4,8 @@ export const step06Schema = z.object({
   monthlyIncome: z
     .number({ invalid_type_error: 'Enter a valid income' })
     .min(1, 'Monthly income is required'),
-  otherIncome: z.number().min(0).optional(),
-  monthlyObligations: z.number().min(0).optional(),
+  otherIncome: z.preprocess(v => (v === '' || v === null || v === undefined || (typeof v === 'number' && isNaN(v))) ? undefined : Number(v), z.number().min(0).optional()),
+  monthlyObligations: z.preprocess(v => (v === '' || v === null || v === undefined || (typeof v === 'number' && isNaN(v))) ? undefined : Number(v), z.number().min(0).optional()),
   bankName: z.string().min(2, 'Bank name is required'),
   accountNumber: z.string().min(9, 'Account number must be at least 9 digits').max(18, 'Account number too long'),
   confirmAccountNumber: z.string().min(9, 'Please confirm account number'),

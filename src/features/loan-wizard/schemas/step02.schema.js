@@ -11,7 +11,7 @@ export const step02Schema = z.object({
   }, 'Applicant must be between 18 and 70 years old'),
   gender: z.enum(['male', 'female', 'other'], { required_error: 'Please select gender' }),
   maritalStatus: z.enum(['single', 'married', 'divorced', 'widowed'], { required_error: 'Please select marital status' }),
-  dependents: z.number({ invalid_type_error: 'Enter a valid number' }).min(0).max(10).optional(),
+  dependents: z.preprocess(v => (v === '' || v === null || v === undefined || (typeof v === 'number' && isNaN(v))) ? undefined : Number(v), z.number().min(0).max(10).optional()),
   fatherName: z.string().min(2, 'Father name must be at least 2 characters'),
   motherName: z.string().optional(),
   spouseName: z.string().optional(),

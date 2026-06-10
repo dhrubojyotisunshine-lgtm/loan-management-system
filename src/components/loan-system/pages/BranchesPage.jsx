@@ -284,8 +284,12 @@ export default function BranchesPage() {
                     </td>
                     <td style={{ padding: '12px' }}><Badge label={b.status} colorFn={branchStatusColor} /></td>
                     <td style={{ padding: '12px', display: 'flex', gap: 6 }}>
-                      <button onClick={e => { e.stopPropagation(); setSelected(b); setView('edit'); }} style={{ padding: '6px 12px', borderRadius: 6, border: `1px solid ${COLORS.accent}`, background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer', fontWeight: 600 }}>Edit</button>
-                      <button onClick={e => { e.stopPropagation(); handleDelete(b.id); }} style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: COLORS.red, color: '#fff', fontSize: 11, cursor: 'pointer', fontWeight: 600 }}>Del</button>
+                      <button onClick={e => { e.stopPropagation(); setSelected(b); setView('edit'); }} title="Edit" style={{ width: 28, height: 28, padding: 0, borderRadius: 6, border: `1px solid ${COLORS.accent}`, background: 'transparent', color: COLORS.accent, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <button onClick={e => { e.stopPropagation(); handleDelete(b.id); }} title="Delete" style={{ width: 28, height: 28, padding: 0, borderRadius: 6, border: `1px solid ${COLORS.red}`, background: 'rgba(239,68,68,0.1)', color: COLORS.red, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                      </button>
                     </td>
                   </tr>
                 );

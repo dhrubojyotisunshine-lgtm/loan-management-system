@@ -16,5 +16,5 @@ export const step03Schema = z.object({
   sameAsCurrent: z.boolean().default(false),
   permanentAddress: addressSchema.optional(),
   residenceType: z.enum(['owned', 'rented', 'family'], { required_error: 'Please select residence type' }),
-  yearsAtAddress: z.number().min(0).max(100).optional(),
+  yearsAtAddress: z.preprocess(v => (v === '' || v === null || v === undefined || (typeof v === 'number' && isNaN(v))) ? undefined : Number(v), z.number().min(0).max(100).optional()),
 });

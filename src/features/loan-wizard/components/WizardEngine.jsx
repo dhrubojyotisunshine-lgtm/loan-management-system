@@ -76,7 +76,7 @@ function makeInitialData() {
   };
 }
 
-export function WizardEngine({ onComplete }) {
+export function WizardEngine({ onComplete, title = 'New Loan Application' }) {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState(new Set());
   const [allData, setAllData] = useState(() => {
@@ -157,18 +157,18 @@ export function WizardEngine({ onComplete }) {
 
   return (
     <FormProvider {...methods}>
-      <div className="wizard-root min-h-screen bg-background text-foreground">
-        <div className="mx-auto max-w-5xl px-4 py-6">
+      <div className="wizard-root bg-background text-foreground">
+        <div className="mx-auto max-w-5xl px-4 pt-5 pb-4">
           {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-2xl font-bold text-foreground">New Loan Application</h1>
+          <div className="mb-4">
+            <h1 className="text-2xl font-bold text-foreground">{title}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {STEPS_CONFIG[currentStep].description}
             </p>
           </div>
 
           {/* Progress */}
-          <div className="rounded-lg border border-border bg-card p-4 mb-6">
+          <div className="rounded-lg border border-border bg-card mb-4">
             <ProgressIndicator
               currentStep={currentStep}
               completedSteps={completedSteps}

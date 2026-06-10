@@ -75,9 +75,9 @@ export default function Step04IdentityDocs() {
           value=""
         />
         <DocField
-          label="Aadhaar-linked Mobile"
+          label="Aadhaar-linked Mobile (Optional)"
           id="aadhaarLinkedMobile"
-          hint="Mobile linked to Aadhaar"
+          hint="10-digit mobile linked to Aadhaar"
           pattern={/^[6-9]\d{9}$/}
           register={register}
           error={errors.aadhaarLinkedMobile?.message}

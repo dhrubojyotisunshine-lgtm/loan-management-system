@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 const REQUIRED_DOCS = [
   { key: 'aadhaarUploaded', label: 'Aadhaar Card', desc: 'Front and back of Aadhaar card' },
   { key: 'panUploaded', label: 'PAN Card', desc: 'Clear photo of PAN card' },
-  { key: 'photoUploaded', label: 'Passport Photo', desc: 'Recent passport size photo' },
+  { key: 'photoUploaded', label: 'Applicant Photo', desc: 'Recent passport-size photo of the applicant' },
   { key: 'incomeProofUploaded', label: 'Income Proof', desc: 'Salary slips, ITR, or P&L statement' },
   { key: 'addressProofUploaded', label: 'Address Proof', desc: 'Utility bill, rent agreement, or bank statement' },
 ];

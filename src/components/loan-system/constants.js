@@ -19,14 +19,15 @@ export const navItems = [
   { id: "loans", icon: "◈", label: "Loan Applications" },
   { id: "loanproducts", icon: "◑", label: "Loan Products" },
   { id: "loanwizard", icon: "◐", label: "New Application" },
-  { id: "customers", icon: "◎", label: "Customers" },
+  { id: "customers", icon: "◎", label: "Customer Management" },
   { id: "emi", icon: "◇", label: "EMI Management" },
   { id: "collection", icon: "◆", label: "Collections" },
-  { id: "employees", icon: "▣", label: "Employees" },
+  { id: "employees", icon: "▣", label: "Employee Management" },
   { id: "branches", icon: "⬡", label: "Branches" },
   { id: "accounting", icon: "◰", label: "Accounting" },
   { id: "reports", icon: "▦", label: "Reports" },
   { id: "recovery", icon: "⚠", label: "Recovery" },
+  { id: "rbac", icon: "⊛", label: "Roles & Permissions" },
   { id: "settings", icon: "◈", label: "Settings" },
 ];
 
@@ -164,6 +165,7 @@ export const employeeStatusColor = (s) => {
   if (s === "Active") return { bg: "#064E3B", text: "#10B981" };
   if (s === "On Leave") return { bg: "#451A03", text: "#F59E0B" };
   if (s === "Inactive") return { bg: "#1E293B", text: "#94A3B8" };
+  if (s === "Suspended") return { bg: "#450A0A", text: "#EF4444" };
   return { bg: "#1E293B", text: "#94A3B8" };
 };
 

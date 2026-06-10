@@ -14,6 +14,7 @@ import AccountingPage from './pages/AccountingPage';
 import ReportsPage from './pages/ReportsPage';
 import EmployeesPage from './pages/EmployeesPage';
 import SettingsPage from './pages/SettingsPage';
+import RBACPage from './pages/RBACPage';
 import { COLORS } from './constants';
 
 const pageMap = {
@@ -29,6 +30,7 @@ const pageMap = {
   accounting: AccountingPage,
   reports: ReportsPage,
   employees: EmployeesPage,
+  rbac: RBACPage,
   settings: SettingsPage,
 };
 
@@ -37,6 +39,7 @@ export default function App() {
   const PageComponent = pageMap[activePage] || DashboardPage;
 
   const handleNewLoan = () => setActivePage('loanwizard');
+  const handleLoanDone = () => setActivePage('loans');
 
   return (
     <div style={{ display: 'flex', height: '100vh', background: COLORS.bg, fontFamily: "'DM Sans', 'Segoe UI', sans-serif", overflow: 'hidden' }}>
@@ -45,7 +48,7 @@ export default function App() {
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <TopBar page={activePage} onNewLoan={handleNewLoan} />
         <div style={{ flex: 1, overflowY: 'auto' }}>
-          <PageComponent onNewLoan={handleNewLoan} />
+          <PageComponent onNewLoan={handleNewLoan} onDone={handleLoanDone} />
         </div>
       </div>
     </div>
